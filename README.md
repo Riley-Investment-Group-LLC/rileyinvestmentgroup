@@ -1,291 +1,173 @@
-# Riley Investment Group LLC - Business Management System
+# RIG storefront
 
-Professional invoice generation, purchase tracking, and financial reporting system.
+Public storefront for **Riley Investment Group LLC** (`RIG`), an Indianapolis, Indiana company that sells computer hardware direct.
 
----
+This repository previously held an internal business-management dashboard. That app is replaced here by the customer-facing store. The earlier API still lives in the separate `tarjeta` repository and is not part of this storefront.
 
-## 🚀 Quick Start
+The live domain `https://www.rileyinvestmentgroup.com` currently deploys from this GitHub repository to **Vercel**. Merging this work will change what that Vercel project serves. Do not merge until the owner has reviewed the sample catalog, policies, and Stripe setup.
 
-**New here?** Read **[START_HERE.md](START_HERE.md)** for the 3-step launch plan (15 minutes).
+## What v1 includes
 
----
+- Home, catalog, product pages, cart, About, Contact, Articles, and policy pages
+- Versioned catalog in `data/catalog.json`
+- Stripe Checkout with cards and US bank account (ACH)
+- Server-side price and availability checks
+- Webhook handling that records orders and flags them for **manual** fulfillment
+- Contact form and newsletter signup storage
+- SEO basics: metadata, Open Graph tags, JSON-LD, sitemap, robots.txt, RSS
+- Sample products and sample articles, clearly labeled
 
-## 📋 What This System Does
+Distributor integrations are **not** built. Paid orders are recorded and flagged for manual review. Nothing in this app places a TD SYNNEX, Ingram Micro, or other purchase order.
 
-### Core Features
-- **Invoice Generation**: Professional PDF invoices with your LLC branding
-- **Purchase Tracking**: Track wholesale purchases and cost basis
-- **Margin Analysis**: Automatic profit calculations (critical for 10% margins)
-- **Bank Reconciliation**: Import and match Chase bank transactions
-- **Tax Reporting**: Indiana ST-103 monthly sales tax reports
-- **Customer Management**: Track B2B customers and their purchase history
-- **Product Catalog**: SKU tracking, inventory, and profitability analysis
-
-### Built For
-- B2B bulk sales with tight margins
-- Indiana sales tax compliance (ST-103/ST-105)
-- One-person LLC operations
-- Programmatic automation
-- Professional business operations
-
----
-
-## 🏗️ Architecture
-
-### Frontend (This Repository)
-- **Framework**: Next.js 14 with TypeScript
-- **Authentication**: Google OAuth (NextAuth.js)
-- **UI**: Tailwind CSS
-- **Deployment**: Vercel
-- **Domain**: https://www.rileyinvestmentgroup.com
-
-### Backend API
-- **Location**: `Riley-Investment-Group-LLC/tarjeta` repo
-- **Framework**: FastAPI (Python)
-- **Database**: PostgreSQL (Supabase)
-- **Deployment**: Digital Ocean App Platform
-- **Cost**: $5/month
-
----
-
-## 📚 Documentation
-
-| Document | Purpose | When to Read |
-|----------|---------|--------------|
-| **[START_HERE.md](START_HERE.md)** | Quick launch guide | First time setup |
-| **[DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)** | Deployment verification | Before going live |
-| **[DIGITAL_OCEAN_SETUP.md](DIGITAL_OCEAN_SETUP.md)** | API deployment guide | Deploying backend |
-| **[REPOSITORY_SCAN_REPORT.md](REPOSITORY_SCAN_REPORT.md)** | Complete system analysis | Understanding the system |
-
----
-
-## 🔒 Security
-
-### Authentication
-- Google OAuth with domain restriction
-- Only `@rileyinvestmentgroup.com` emails can access
-- Session-based authentication
-- All routes protected by middleware
-
-### Data Protection
-- HTTPS enforced on all services
-- Environment variables for secrets
-- Database credentials never exposed
-- `.env` files excluded from git
-
----
-
-## 💰 Cost Breakdown
-
-| Service | Cost | Purpose |
-|---------|------|---------|
-| Vercel | $0/month | Frontend hosting |
-| Digital Ocean | $5/month | API hosting |
-| Supabase | $0/month | Database (free tier) |
-| **Total** | **$5/month** | Full system |
-
-**Comparison**: QuickBooks Plus costs $115/month  
-**Savings**: $1,320/year (2,200% cheaper!)
-
----
-
-## 🎯 Current Status
-
-### Completed ✅
-- ✅ Frontend code complete
-- ✅ Backend API complete
-- ✅ Database schema ready
-- ✅ Authentication configured
-- ✅ Google OAuth credentials created
-- ✅ Domain connected (rileyinvestmentgroup.com)
-- ✅ All dependencies installed
-- ✅ Documentation complete
-
-### Remaining Setup (15 minutes)
-- ❌ Run database schema in Supabase (2 min)
-- ❌ Deploy API to Digital Ocean (10 min)
-- ❌ Connect frontend to API (1 min)
-
-**See [START_HERE.md](START_HERE.md) for step-by-step instructions.**
-
----
-
-## 🛠️ Development
-
-### Local Development
+## Local development
 
 ```bash
-# Frontend
 npm install
+cp .env.example .env.local
 npm run dev
-# Visit: http://localhost:3000
-
-# Backend (in tarjeta repo)
-cd riley-investment-group-llc/api
-python -m venv venv
-.\venv\Scripts\activate  # Windows
-pip install -r requirements.txt
-python main.py
-# Visit: http://localhost:8000/docs
 ```
 
-### Environment Variables
+Open [http://localhost:3000](http://localhost:3000).
 
-Copy `.env.example` to `.env` and fill in your values:
-- `NEXT_PUBLIC_API_URL` - Your API URL
-- `NEXTAUTH_URL` - Your frontend URL
-- `NEXTAUTH_SECRET` - Generate with `openssl rand -base64 32`
-- `GOOGLE_CLIENT_ID` - From Google Cloud Console
-- `GOOGLE_CLIENT_SECRET` - From Google Cloud Console
+Without Stripe keys, the catalog, forms, and articles still work. Checkout returns a clear “not configured” message.
 
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+## Environment variables
+
+Names only. Put real values in the host’s environment settings, never in git.
+
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL, no trailing slash |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (`pk_test_…` now, `pk_live_…` later) |
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_…` now, `sk_live_…` later) |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret for `/api/webhooks/stripe` |
+| `STRIPE_TAX_ENABLED` | `true` only after Stripe Tax and an Indiana registration are set up |
+| `DATABASE_URL` | Postgres URL for orders, contact messages, and newsletter emails |
+| `OWNER_NOTIFY_EMAIL` | Inbox for paid-order notices |
+| `CONTACT_TO_EMAIL` | Inbox for contact-form notices |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Optional mail relay. If unset, submissions are stored and not emailed |
+
+Local development stores orders and form submissions in `.data/store.json` when `DATABASE_URL` is empty. Production on Vercel needs Postgres, because the filesystem does not persist.
+
+The owner already has a Stripe business account. Keep using test keys until the catalog, policies, webhook, and tax settings are ready, then swap in live keys in the host environment.
+
+## Catalog
+
+Schema: `data/catalog.schema.json`.
+
+Each product has:
+
+- `sku`, `slug`, `title`, `brand`, `mpn`, `upc`, `category`
+- `price`, `images`, `description`, `specs`
+- `stock_status`: `in_stock` \| `low_stock` \| `out_of_stock` \| `preorder`
+- `fulfillment`: `own_stock` \| `dropship_tdsynnex` \| `dropship_ingram` \| `private_label`
+- optional `brand_owned`
+- optional `sample` and `featured`
+
+The public pages stay source-agnostic. They show availability, not distributor names. Fulfillment checks go through `src/lib/fulfillment.ts`. Later distributor feeds can implement that interface. v1 only reads the catalog.
+
+**Never add cost, wholesale, or margin fields to the catalog.** The loader and importer reject or drop those columns.
+
+### Add or replace products
+
+1. Edit `data/catalog.json`, or import a CSV/JSON export.
+2. Keep slugs lowercase with hyphens.
+3. Put images in `public/products/` or use absolute image URLs.
+4. Mark unfinished listings with `"sample": true` until they are real offers.
+
+Import:
+
+```bash
+npm run import:catalog -- --in path/to/export.csv --out data/catalog.json
+npm run import:catalog -- --in path/to/export.json --out data/catalog.json
+```
+
+CSV columns match the schema. `images` can be a `|`-separated list. `specs` can be JSON or `Key=Value|Key=Value`. Cost and margin columns are ignored.
+
+Current catalog rows are **SAMPLE** products for layout and checkout testing.
+
+## Articles
+
+Add a markdown file in `content/articles/`:
+
+```md
+---
+title: Post title
+slug: post-title
+description: One-sentence summary.
+date: 2027-01-02
 ---
 
-## 📊 Features in Detail
+Article body.
+```
 
-### Invoice Generation
-- Automatic invoice numbering (RIG-1000, RIG-1001, etc.)
-- Professional PDF generation with LLC branding
-- Line items with quantities and prices
-- Indiana sales tax calculation (7%)
-- Due date tracking
-- Payment status tracking
+The articles index, article pages, sitemap, and `/feed.xml` pick the file up on the next build. A daily content routine can add posts by pull request.
 
-### Purchase Tracking
-- Record wholesale purchases
-- Track cost basis per product
-- Flag tax-exempt purchases (ST-105)
-- Link purchases to products
-- Supplier management
+## Checkout, tax, and fulfillment
 
-### Margin Analysis
-- Automatic profit calculation per sale
-- Margin percentage tracking
-- Low-margin alerts (configurable threshold)
-- Product profitability reports
-- Critical for 10% margin business
+1. The cart sends only SKUs and quantities.
+2. The server loads the current catalog price, checks the fulfillment adapter, and creates a Stripe Checkout Session.
+3. Checkout offers **card** and **US bank account**.
+4. Enable **US bank account** in the Stripe Dashboard under payment methods. ACH is a delayed method: the order stays `pending_payment` until `checkout.session.async_payment_succeeded`.
+5. Point a Stripe webhook at `https://<your-domain>/api/webhooks/stripe` for:
+   - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
+6. A paid order is stored with `fulfillment_flag: manual_review`. The owner is emailed if SMTP is configured. **Do not ship, and do not place a distributor order, until a person reviews the order.** Failed or unverified ACH payments must not be fulfilled.
 
-### Bank Reconciliation
-- Import Chase CSV files
-- Auto-match transactions to invoices/purchases
-- Track unreconciled transactions
-- Monthly reconciliation reports
+### Stripe Tax for Indiana
 
-### Tax Reporting
-- Monthly ST-103 reports (Indiana sales tax)
-- Track tax collected vs. tax-exempt sales
-- Export data for tax filing
-- TID: 8001327846, Location: 001
+1. In the Stripe Dashboard, enable Stripe Tax.
+2. Set the business origin address in Indiana.
+3. Add an Indiana sales-tax registration.
+4. Set `STRIPE_TAX_ENABLED=true`.
+5. Place a test order with an Indiana shipping address and confirm tax appears on the Checkout page.
 
----
+Until that flag is true, Checkout collects addresses but does not ask Stripe to calculate tax. Confirm the Indiana treatment with the owner’s tax advisor before live sales. This README is setup guidance, not tax advice.
 
-## 🎓 Usage Examples
+### Stripe fees
 
-### Create an Invoice
-1. Add customer (if new): Customers → "Add Customer"
-2. Add products (if new): Products → "Add Product"
-3. Create invoice: Invoices → "New Invoice"
-4. Select customer and add line items
-5. Review totals (tax calculated automatically)
-6. Click "Create Invoice"
-7. Download PDF
+Published US standard pricing, which can change and which custom accounts may not match:
 
-### Record a Purchase
-1. Purchases → "New Purchase"
-2. Enter supplier and date
-3. Add line items (products purchased)
-4. Flag if you used ST-105 resale certificate (tax-exempt)
-5. Enter payment details
-6. Click "Save"
+- Domestic cards: **2.9% + $0.30** per successful charge. International cards and currency conversion cost more. See [Stripe pricing](https://stripe.com/pricing).
+- ACH Direct Debit: **0.8%**, capped at **$5.00**, with standard settlement. Instant verification can add a Financial Connections fee. See [Stripe local payment method pricing](https://stripe.com/pricing/local-payment-methods).
 
-### Reconcile Bank Transactions
-1. Export CSV from Chase Business account
-2. Bank → "Import CSV"
-3. Upload file
-4. System auto-matches transactions
-5. Review and confirm matches
-6. Mark as reconciled
+ACH is the lower-fee option on larger orders. It is slower to confirm, and a bank payment can still fail after Checkout. Fulfill only after the payment succeeds.
 
-### Generate Tax Report
-1. Reports → "ST-103 Tax Report"
-2. Select month
-3. View total taxable sales and tax collected
-4. Export for filing with Indiana DOR
+## Contact and newsletter
 
----
+`/contact` stores each message and emails `CONTACT_TO_EMAIL` when SMTP is configured.
 
-## 🔧 Maintenance
+Newsletter signups are stored only. No third-party email sender is wired yet.
 
-### Regular Tasks
-- **Daily**: Create invoices as sales happen
-- **Weekly**: Reconcile bank transactions
-- **Monthly**: Generate ST-103 tax report
-- **Quarterly**: Review profit margins by product
+## Deploy
 
-### Monitoring
-- Check Vercel deployment status
-- Monitor Digital Ocean app health
-- Review Supabase database usage
-- Check for low-margin products
+This repository is already connected to Vercel:
 
----
+- Project host: Vercel
+- Default Vercel URL: `https://rileyinvestmentgroup.vercel.app`
+- Custom domain: `https://www.rileyinvestmentgroup.com`
 
-## 📈 Scaling
+On Vercel, set the environment variables above, add a Postgres database, and set the Stripe webhook URL after the new app is deployed.
 
-### Current Capacity
-- Handles 1000s of invoices/purchases
-- 500MB database (Supabase free tier)
-- 100k API requests/month (DO Basic plan)
+A production checklist:
 
-### When to Upgrade
-- **Database**: Upgrade Supabase when you hit 400MB
-- **API**: Upgrade DO when response times slow
-- **Frontend**: Vercel free tier handles 100GB bandwidth
+1. Replace SAMPLE products and photos.
+2. Replace placeholder shipping, privacy, and terms text.
+3. Add Stripe test keys, then live keys when ready.
+4. Set the contact and order notification inbox.
+5. Confirm the domain still points at the intended host.
 
-### Cost at Scale
-- Supabase Pro: $25/month (8GB database)
-- Digital Ocean: $12/month (2x capacity)
-- Vercel Pro: $20/month (unlimited bandwidth)
-- **Total at scale**: ~$60/month (still cheaper than QuickBooks!)
+## Business contact kept from the previous site
 
----
-
-## 🆘 Support
-
-### Documentation
-- All guides are in this repository
-- API documentation: Visit `/docs` endpoint
-- Check deployment logs for errors
-
-### Common Issues
-- **Auth not working**: Test in incognito, check environment variables
-- **API errors**: Verify database schema is initialized
-- **Build failures**: Check Vercel/DO logs for specific errors
-
-### Contact
-- **Email**: info@rileyinvestmentgroup.com
-- **Business**: Riley Investment Group LLC
-- **EIN**: 30-1482466
-
----
-
-## 📜 License
-
-Proprietary - Riley Investment Group LLC  
-All rights reserved.
-
----
-
-## 🎉 About This System
-
-Built specifically for Riley Investment Group LLC to handle:
-- B2B bulk sales with 10% margins
-- Indiana sales tax compliance
-- Tax-exempt wholesale purchases
-- Professional invoicing for small-scale operations
-- Automated financial tracking
-
-**Result**: Professional business management system for $5/month instead of $115/month.
-
----
-
-**Ready to launch?** Read **[START_HERE.md](START_HERE.md)** now.
+- Riley Investment Group LLC
+- Indianapolis, Indiana
+- `info@rileyinvestmentgroup.com`
+- `317-951-6411`
+- `rileyinvestmentgroup.com`

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Sample server placeholder">
+  <rect width="640" height="480" fill="#e7e1d6"/>
+  <rect x="80" y="175" width="480" height="120" rx="8" fill="#14202b"/>
+  <rect x="108" y="205" width="70" height="18" rx="2" fill="#a67c52"/>
+  <rect x="108" y="237" width="220" height="10" rx="2" fill="#f4f1ea" opacity="0.55"/>
+  <circle cx="500" cy="235" r="10" fill="#1f4d3a"/>
+  <text x="320" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#14202b">SAMPLE SERVER</text>
+</svg>

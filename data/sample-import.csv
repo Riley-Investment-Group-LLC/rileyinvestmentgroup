@@ -1,0 +1,2 @@
+sku,slug,title,brand,brand_owned,mpn,upc,category,price,images,description,specs,stock_status,fulfillment,featured,sample,cost,margin
+SAMPLE-IMPORT-1,sample-import-drive,SAMPLE — Imported drive,RIG,true,SAMPLE-IMP-1,000000000099,storage,49.00,/products/sample-ssd.svg,Sample import row,Capacity=500GB|Interface=NVMe,in_stock,private_label,false,true,12.34,0.4
