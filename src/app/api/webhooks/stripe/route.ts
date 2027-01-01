@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 async function recordCheckoutSession(session: Stripe.Checkout.Session, eventType: string) {
   const stripe = getStripe();
   const full = await stripe.checkout.sessions.retrieve(session.id, {
-    expand: ["line_items.data.price.product", "payment_intent"],
+    expand: ["line_items.data.price.product", "payment_intent.payment_method"],
   });
 
   const status = statusFromSession(full, eventType);
@@ -62,11 +62,7 @@ async function recordCheckoutSession(session: Stripe.Checkout.Session, eventType
     };
   });
 
-  const paymentIntent = full.payment_intent;
-  const paymentMethod =
-    paymentIntent && typeof paymentIntent !== "string"
-      ? paymentIntent.payment_method_types?.[0] ?? full.payment_method_types?.[0] ?? null
-      : full.payment_method_types?.[0] ?? null;
+  const paymentMethod = paymentMethodFromSession(full);
 
   const order: OrderRecord = {
     id: existing?.id || newId("ord"),
@@ -103,6 +99,16 @@ async function recordCheckoutSession(session: Stripe.Checkout.Session, eventType
       ].join("\n"),
     });
   }
+}
+
+function paymentMethodFromSession(session: Stripe.Checkout.Session): string | null {
+  const paymentIntent = session.payment_intent;
+  if (paymentIntent && typeof paymentIntent !== "string") {
+    const method = paymentIntent.payment_method;
+    if (method && typeof method !== "string") return method.type;
+    return paymentIntent.payment_method_types?.[0] ?? null;
+  }
+  return null;
 }
 
 function statusFromSession(session: Stripe.Checkout.Session, eventType: string): OrderStatus {

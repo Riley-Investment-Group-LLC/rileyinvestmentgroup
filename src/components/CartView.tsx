@@ -95,11 +95,11 @@ export function CartView({ products }: { products: Product[] }) {
           disabled={checkingOut}
           className="rounded-full bg-pine px-5 py-3 text-sm font-semibold text-paper"
         >
-          {checkingOut ? "Starting checkout…" : "Checkout with card or bank account"}
+          {checkingOut ? "Starting checkout…" : "Checkout"}
         </button>
       </div>
       <p className="text-sm text-ink/70">
-        Prices and availability are confirmed on the server before Stripe Checkout opens. Tax is calculated at checkout when Stripe Tax is enabled. Bank payments can take several business days to clear.
+        Prices and availability are confirmed on the server before Stripe Checkout opens. Stripe shows the payment methods enabled for this account. Tax is calculated at checkout when Stripe Tax is enabled. Bank payments, when offered, can take several business days to clear.
       </p>
       {error ? <p className="text-sm text-red-800">{error}</p> : null}
     </div>

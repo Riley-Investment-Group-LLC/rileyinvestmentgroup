@@ -22,7 +22,7 @@ export default function HomePage() {
           <h1 className="mt-3 font-serif text-5xl leading-tight md:text-6xl">Computer hardware, sold direct.</h1>
           <p className="mt-5 max-w-2xl text-lg text-ink/80">
             {business.legalName} sells storage, graphics, servers, and related hardware from its own catalog.
-            Browse current listings, check the specifications, and pay by card or US bank account.
+            Browse current listings, check the specifications, and pay with the methods enabled in Stripe Checkout.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/products" className="rounded-full bg-pine px-5 py-3 text-sm font-semibold text-paper">
@@ -38,7 +38,7 @@ export default function HomePage() {
           <ul className="mt-4 space-y-3 text-sm text-ink/80">
             <li>Clear product pages with SKU, brand, MPN, and specifications.</li>
             <li>Server-checked prices before payment.</li>
-            <li>Card and ACH checkout through Stripe.</li>
+            <li>Stripe Checkout, including ACH after it is enabled in the Dashboard.</li>
             <li>Every paid order is reviewed by hand before it ships.</li>
           </ul>
         </aside>

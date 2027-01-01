@@ -10,7 +10,7 @@ The live domain `https://www.rileyinvestmentgroup.com` currently deploys from th
 
 - Home, catalog, product pages, cart, About, Contact, Articles, and policy pages
 - Versioned catalog in `data/catalog.json`
-- Stripe Checkout with cards and US bank account (ACH)
+- Stripe Checkout with dynamic payment methods from the Dashboard
 - Server-side price and availability checks
 - Webhook handling that records orders and flags them for **manual** fulfillment
 - Contact form and newsletter signup storage
@@ -113,8 +113,8 @@ The articles index, article pages, sitemap, and `/feed.xml` pick the file up on 
 
 1. The cart sends only SKUs and quantities.
 2. The server loads the current catalog price, checks the fulfillment adapter, and creates a Stripe Checkout Session.
-3. Checkout offers **card** and **US bank account**.
-4. Enable **US bank account** in the Stripe Dashboard under payment methods. ACH is a delayed method: the order stays `pending_payment` until `checkout.session.async_payment_succeeded`.
+3. Checkout Sessions omit `payment_method_types`, so Stripe uses dynamic payment methods and offers whatever is enabled in the Dashboard. Cards work with the account’s current settings. **US bank account (ACH) appears only after it is enabled in the Stripe Dashboard.** Do not hard-code `us_bank_account` while ACH is off; Checkout Session creation can fail.
+4. ACH is a delayed method: the order stays `pending_payment` until `checkout.session.async_payment_succeeded`. The webhook still handles `checkout.session.async_payment_failed`.
 5. Point a Stripe webhook at `https://<your-domain>/api/webhooks/stripe` for:
    - `checkout.session.completed`
    - `checkout.session.async_payment_succeeded`
