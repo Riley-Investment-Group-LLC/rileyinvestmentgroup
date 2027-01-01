@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "updated_at": "2027-01-01",
+  "products": [
+    {
+      "sku": "SAMPLE-RIG-NVME-1TB",
+      "slug": "sample-rig-nvme-1tb",
+      "title": "SAMPLE — RIG 1TB NVMe SSD",
+      "brand": "RIG",
+      "brand_owned": true,
+      "mpn": "SAMPLE-RIG-NVME-1TB",
+      "upc": "000000000001",
+      "category": "storage",
+      "price": 79.0,
+      "images": ["/products/sample-ssd.svg"],
+      "description": "SAMPLE PRODUCT for storefront testing. A placeholder private-label NVMe drive. Replace this listing with a real SKU, photos, and specifications before launch.",
+      "specs": {
+        "Capacity": "1TB",
+        "Interface": "NVMe",
+        "Form factor": "M.2 2280",
+        "Condition": "Sample listing"
+      },
+      "stock_status": "in_stock",
+      "fulfillment": "private_label",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "sku": "SAMPLE-SSD-2TB-SATA",
+      "slug": "sample-ssd-2tb-sata",
+      "title": "SAMPLE — 2TB SATA SSD",
+      "brand": "Sample Brand",
+      "brand_owned": false,
+      "mpn": "SAMPLE-SATA-2TB",
+      "upc": "000000000002",
+      "category": "storage",
+      "price": 119.0,
+      "images": ["/products/sample-ssd.svg"],
+      "description": "SAMPLE PRODUCT for storefront testing. A placeholder 2.5-inch SATA SSD held as stocked inventory. Not a real offer.",
+      "specs": {
+        "Capacity": "2TB",
+        "Interface": "SATA III",
+        "Form factor": "2.5-inch",
+        "Condition": "Sample listing"
+      },
+      "stock_status": "low_stock",
+      "fulfillment": "own_stock",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "sku": "SAMPLE-GPU-WORKSTATION",
+      "slug": "sample-workstation-gpu",
+      "title": "SAMPLE — Workstation graphics card",
+      "brand": "Sample Brand",
+      "brand_owned": false,
+      "mpn": "SAMPLE-GPU-WS",
+      "upc": "000000000003",
+      "category": "graphics",
+      "price": 1499.0,
+      "images": ["/products/sample-gpu.svg"],
+      "description": "SAMPLE PRODUCT for storefront testing. A placeholder high-end graphics card used to exercise catalog, cart, and checkout. Not a real offer.",
+      "specs": {
+        "Memory": "Sample specification",
+        "Interface": "PCIe",
+        "Condition": "Sample listing"
+      },
+      "stock_status": "in_stock",
+      "fulfillment": "dropship_tdsynnex",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "sku": "SAMPLE-SERVER-1U",
+      "slug": "sample-1u-server",
+      "title": "SAMPLE — 1U rack server",
+      "brand": "Sample Brand",
+      "brand_owned": false,
+      "mpn": "SAMPLE-SRV-1U",
+      "upc": "000000000004",
+      "category": "servers",
+      "price": 2899.0,
+      "images": ["/products/sample-server.svg"],
+      "description": "SAMPLE PRODUCT for storefront testing. A placeholder rack server. Fulfillment is recorded for manual review after payment. Not a real offer.",
+      "specs": {
+        "Form factor": "1U rack",
+        "Use": "Sample listing",
+        "Condition": "Sample listing"
+      },
+      "stock_status": "preorder",
+      "fulfillment": "dropship_ingram",
+      "featured": true,
+      "sample": true
+    },
+    {
+      "sku": "SAMPLE-MEM-32GB",
+      "slug": "sample-memory-32gb",
+      "title": "SAMPLE — 32GB DDR5 memory kit",
+      "brand": "Sample Brand",
+      "brand_owned": false,
+      "mpn": "SAMPLE-MEM-32",
+      "upc": "000000000005",
+      "category": "memory",
+      "price": 109.0,
+      "images": ["/products/sample-memory.svg"],
+      "description": "SAMPLE PRODUCT for storefront testing. A placeholder memory kit. Not a real offer.",
+      "specs": {
+        "Capacity": "32GB",
+        "Type": "DDR5",
+        "Condition": "Sample listing"
+      },
+      "stock_status": "in_stock",
+      "fulfillment": "own_stock",
+      "featured": false,
+      "sample": true
+    },
+    {
+      "sku": "SAMPLE-RIG-NVME-2TB",
+      "slug": "sample-rig-nvme-2tb",
+      "title": "SAMPLE — RIG 2TB NVMe SSD",
+      "brand": "RIG",
+      "brand_owned": true,
+      "mpn": "SAMPLE-RIG-NVME-2TB",
+      "upc": "000000000006",
+      "category": "storage",
+      "price": 139.0,
+      "images": ["/products/sample-ssd.svg"],
+      "description": "SAMPLE PRODUCT for storefront testing. A second placeholder private-label drive, currently marked out of stock so the catalog can show that state.",
+      "specs": {
+        "Capacity": "2TB",
+        "Interface": "NVMe",
+        "Form factor": "M.2 2280",
+        "Condition": "Sample listing"
+      },
+      "stock_status": "out_of_stock",
+      "fulfillment": "private_label",
+      "featured": false,
+      "sample": true
+    }
+  ]
+}

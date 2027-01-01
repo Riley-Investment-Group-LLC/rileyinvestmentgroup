@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.rileyinvestmentgroup.com/catalog.schema.json",
+  "title": "RIG catalog",
+  "type": "object",
+  "required": ["version", "currency", "products"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "currency": { "const": "USD" },
+    "updated_at": { "type": "string" },
+    "products": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/product" }
+    }
+  },
+  "$defs": {
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sku",
+        "slug",
+        "title",
+        "brand",
+        "mpn",
+        "upc",
+        "category",
+        "price",
+        "images",
+        "description",
+        "specs",
+        "stock_status",
+        "fulfillment"
+      ],
+      "properties": {
+        "sku": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string" },
+        "brand_owned": { "type": "boolean" },
+        "mpn": { "type": "string" },
+        "upc": { "type": "string" },
+        "category": { "type": "string", "minLength": 1 },
+        "price": { "type": "number", "exclusiveMinimum": 0 },
+        "images": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "description": { "type": "string" },
+        "specs": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "stock_status": {
+          "enum": ["in_stock", "low_stock", "out_of_stock", "preorder"]
+        },
+        "fulfillment": {
+          "enum": ["own_stock", "dropship_tdsynnex", "dropship_ingram", "private_label"]
+        },
+        "featured": { "type": "boolean" },
+        "sample": { "type": "boolean" }
+      }
+    }
+  }
+}

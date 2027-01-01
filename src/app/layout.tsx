@@ -1,28 +1,39 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import './globals.css'
-import { Providers } from './providers'
-import { AuthProvider } from './auth-provider'
+import type { Metadata } from "next";
+import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl, business } from "@/lib/business";
+import { organizationJsonLd } from "@/lib/seo";
+import "./globals.css";
 
-const inter = Inter({ subsets: ['latin'] })
+const sans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
-  title: 'Riley Investment Group LLC - Business Management',
-  description: 'Invoice generation, purchase tracking, and financial reporting',
-}
+  metadataBase: new URL(absoluteUrl("/")),
+  title: {
+    default: `${business.shortName} · ${business.legalName}`,
+    template: `%s · ${business.shortName}`,
+  },
+  description: business.description,
+  icons: { icon: "/favicon.svg" },
+  openGraph: {
+    siteName: business.legalName,
+    type: "website",
+    locale: "en_US",
+  },
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <AuthProvider>
-          <Providers>{children}</Providers>
-        </AuthProvider>
+      <body className={`${sans.variable} ${serif.variable} font-sans antialiased`}>
+        <JsonLd data={organizationJsonLd()} />
+        <Header />
+        <main className="mx-auto min-h-[70vh] max-w-6xl px-4 py-10">{children}</main>
+        <Footer />
       </body>
     </html>
-  )
+  );
 }
