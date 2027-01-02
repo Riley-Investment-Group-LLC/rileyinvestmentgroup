@@ -9,7 +9,6 @@ export type Article = {
   description: string;
   date: string;
   draft?: boolean;
-  sample?: boolean;
   body: string;
   html: string;
 };
@@ -47,7 +46,6 @@ async function readArticleFile(file: string): Promise<Article> {
     description: String(parsed.data.description || ""),
     date: formatArticleDate(parsed.data.date),
     draft: Boolean(parsed.data.draft),
-    sample: Boolean(parsed.data.sample),
     body: parsed.content,
     html,
   };

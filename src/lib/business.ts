@@ -1,9 +1,9 @@
 export const business = {
   legalName: "Riley Investment Group LLC",
   shortName: "RIG",
-  tagline: "Computer hardware, sold direct.",
+  tagline: "Storage hardware, sold direct.",
   description:
-    "Riley Investment Group LLC is an Indianapolis, Indiana company that sells computer hardware direct, including storage, graphics, servers, and related components.",
+    "Riley Investment Group LLC is an Indianapolis, Indiana company that sells storage hardware direct, including NVMe SSDs, portable SSDs, and memory cards.",
   city: "Indianapolis",
   region: "Indiana",
   country: "US",

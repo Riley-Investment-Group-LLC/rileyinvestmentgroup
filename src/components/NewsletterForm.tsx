@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { business } from "@/lib/business";
 
 export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
@@ -11,23 +12,28 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
     const form = event.currentTarget;
     const data = new FormData(form);
     setStatus("saving");
-    const response = await fetch("/api/newsletter", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: data.get("email"),
-        website: data.get("website"),
-      }),
-    });
-    const payload = await response.json();
-    if (!response.ok) {
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: data.get("email"),
+          website: data.get("website"),
+        }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setStatus("error");
+        setMessage(payload.error || `Unable to save that email. Contact ${business.email} instead.`);
+        return;
+      }
+      setStatus("done");
+      setMessage("Saved. We will use this list only after a mailing service is connected.");
+      form.reset();
+    } catch {
       setStatus("error");
-      setMessage(payload.error || "Unable to save that email.");
-      return;
+      setMessage(`Unable to save that email. Contact ${business.email} instead.`);
     }
-    setStatus("done");
-    setMessage("Saved. We will use this list only after a mailing service is connected.");
-    form.reset();
   }
 
   return (

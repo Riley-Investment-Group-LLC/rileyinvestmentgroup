@@ -61,7 +61,7 @@ export function productJsonLd(product: Product) {
     description: product.description,
     sku: product.sku,
     mpn: product.mpn,
-    gtin: product.upc,
+    ...(product.upc ? { gtin: product.upc } : {}),
     brand: {
       "@type": "Brand",
       name: product.brand,

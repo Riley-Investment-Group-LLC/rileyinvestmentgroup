@@ -1,0 +1,2 @@
+sku,slug,title,brand,brand_owned,mpn,upc,category,price,images,description,specs,stock_status,fulfillment,featured,ebay_url,cost,margin
+IMPORT-1,imported-drive,Imported drive,RIG,true,IMP-1,,nvme-ssd,49.00,/products/fanxiang-s880e-1tb/1.webp,Import fixture row,Capacity=500GB|Interface=NVMe,in_stock,own_stock,false,https://www.ebay.com/itm/860223041843,12.34,0.4

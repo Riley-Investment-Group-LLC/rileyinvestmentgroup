@@ -24,7 +24,6 @@
         "title",
         "brand",
         "mpn",
-        "upc",
         "category",
         "price",
         "images",
@@ -59,6 +58,7 @@
         "fulfillment": {
           "enum": ["own_stock", "dropship_tdsynnex", "dropship_ingram", "private_label"]
         },
+        "ebay_url": { "type": "string" },
         "featured": { "type": "boolean" },
         "sample": { "type": "boolean" }
       }

@@ -18,6 +18,7 @@ export function CatalogBrowser({
   const [category, setCategory] = useState(initialCategory);
   const [stock, setStock] = useState("");
   const [brandOwned, setBrandOwned] = useState(false);
+  const hasBrandOwned = products.some((product) => product.brand_owned);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -64,10 +65,12 @@ export function CatalogBrowser({
             <option value="out_of_stock">Out of stock</option>
           </select>
         </label>
-        <label className="flex items-center gap-2 text-sm md:col-span-4">
-          <input type="checkbox" checked={brandOwned} onChange={(event) => setBrandOwned(event.target.checked)} />
-          RIG brand only
-        </label>
+        {hasBrandOwned ? (
+          <label className="flex items-center gap-2 text-sm md:col-span-4">
+            <input type="checkbox" checked={brandOwned} onChange={(event) => setBrandOwned(event.target.checked)} />
+            RIG brand only
+          </label>
+        ) : null}
       </form>
       <p className="text-sm text-ink/70">{filtered.length} product{filtered.length === 1 ? "" : "s"}</p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

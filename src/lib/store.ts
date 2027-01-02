@@ -23,6 +23,12 @@ function getPool(): Pool | null {
   return pool;
 }
 
+/** Production needs Postgres. Local development can use the file store. */
+export function canPersistSubmissions(): boolean {
+  if (process.env.DATABASE_URL) return true;
+  return process.env.NODE_ENV !== "production";
+}
+
 async function ensureSchema(db: Pool): Promise<void> {
   if (!schemaReady) {
     schemaReady = db.query(`

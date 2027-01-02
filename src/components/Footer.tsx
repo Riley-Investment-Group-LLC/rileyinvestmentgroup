@@ -30,7 +30,7 @@ export function Footer() {
         <div>
           <p className="font-semibold">Articles by email</p>
           <p className="mt-2 text-sm text-paper/80">
-            Leave an address for new hardware notes. No third-party mailing service is connected yet.
+            Leave an address for new hardware notes. If signup is unavailable, email {business.email}.
           </p>
           <div className="mt-4">
             <NewsletterForm tone="dark" />

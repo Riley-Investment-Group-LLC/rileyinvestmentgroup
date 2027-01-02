@@ -14,7 +14,8 @@ export default function ContactPage() {
       <div>
         <h1 className="font-serif text-4xl">Contact</h1>
         <p className="mt-4 text-ink/80">
-          Send a message about a listing, an order, or a volume request. The form stores the submission and emails the owner when mail is configured.
+          Send a message about a listing, an order, or a bulk or B2B request.
+          If the form is temporarily unavailable, email or call using the details below.
         </p>
         <p className="mt-6 text-sm">
           {business.legalName}

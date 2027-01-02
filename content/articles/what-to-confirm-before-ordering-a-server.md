@@ -1,19 +1,16 @@
 ---
-title: What to confirm before ordering a server
+title: What to confirm before a bulk storage inquiry
 slug: what-to-confirm-before-ordering-a-server
-description: Power, rails, drive bays, and delivery details to check before a rack server order.
+description: Capacity, interface, quantity, and delivery details to confirm before a volume storage request.
 date: 2026-12-15
-sample: true
 ---
 
-This is sample editorial content for the RIG articles section. It is here so the blog, RSS feed, and article pages can be reviewed before real posts are added.
+A bulk storage request usually stalls on practical details. Before you ask for a quote, confirm:
 
-A server order usually fails for practical reasons, not marketing ones. Before you buy, confirm:
-
-- Rack height and depth, including rail clearance
-- Power input and whether the destination has the matching circuit
-- Drive bay count and the interface those bays expect
-- Whether the listing is stocked inventory or fulfilled after the order is placed
+- The capacity and form factor you need, such as M.2 NVMe, portable SSD, or memory card
+- The interface the destination devices actually support
+- Quantity, and whether the order is for one site or several
+- Whether the items in the public catalog cover the request, or whether you need hardware that is not listed
 - The delivery address type, because some carriers treat residential and commercial drops differently
 
-After payment, RIG reviews each order by hand before fulfillment. That review is the point where fit, stock, and shipping details are confirmed.
+The public catalog is the current own-stock list. For GPUs, servers, or other hardware that is not listed, contact RIG with the details above. After a website order is paid, RIG reviews it by hand before fulfillment. eBay purchases follow the shipping and return terms on the eBay listing.

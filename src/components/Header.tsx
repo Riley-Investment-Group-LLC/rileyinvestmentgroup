@@ -11,7 +11,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header() {
+export function Header({ checkoutEnabled }: { checkoutEnabled: boolean }) {
   const count = useSyncExternalStore(subscribeCart, readCount, () => 0);
 
   return (
@@ -27,9 +27,20 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Link href="/cart" className="whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-paper">
-            Cart{count ? ` (${count})` : ""}
-          </Link>
+          {checkoutEnabled ? (
+            <Link href="/cart" className="whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-paper">
+              Cart{count ? ` (${count})` : ""}
+            </Link>
+          ) : (
+            <a
+              href={business.ebayUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-paper"
+            >
+              eBay store
+            </a>
+          )}
         </nav>
       </div>
     </header>

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { business } from "@/lib/business";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
@@ -11,26 +12,34 @@ export function ContactForm() {
     const form = event.currentTarget;
     const data = new FormData(form);
     setStatus("saving");
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: data.get("name"),
-        email: data.get("email"),
-        company: data.get("company"),
-        message: data.get("message"),
-        website: data.get("website"),
-      }),
-    });
-    const payload = await response.json();
-    if (!response.ok) {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          company: data.get("company"),
+          message: data.get("message"),
+          website: data.get("website"),
+        }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setStatus("error");
+        setMessage(
+          payload.error ||
+            `Unable to send the message. Email ${business.email} instead.`,
+        );
+        return;
+      }
+      setStatus("done");
+      setMessage("Message received. RIG will reply by email.");
+      form.reset();
+    } catch {
       setStatus("error");
-      setMessage(payload.error || "Unable to send the message.");
-      return;
+      setMessage(`Unable to send the message. Email ${business.email} instead.`);
     }
-    setStatus("done");
-    setMessage("Message received. RIG will reply by email.");
-    form.reset();
   }
 
   return (

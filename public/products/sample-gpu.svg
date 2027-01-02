@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Sample graphics card placeholder">
-  <rect width="640" height="480" fill="#e7e1d6"/>
-  <rect x="90" y="160" width="460" height="150" rx="10" fill="#1f4d3a"/>
-  <circle cx="210" cy="235" r="42" fill="#14202b"/>
-  <circle cx="320" cy="235" r="42" fill="#14202b"/>
-  <circle cx="430" cy="235" r="42" fill="#14202b"/>
-  <text x="320" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#14202b">SAMPLE GPU</text>
-</svg>

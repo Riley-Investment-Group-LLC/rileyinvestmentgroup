@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "Placeholder privacy notice for the RIG storefront.",
+  description: "How Riley Investment Group LLC handles information collected on this storefront.",
   path: "/privacy",
 });
 
@@ -12,12 +12,18 @@ export default function PrivacyPage() {
   return (
     <PolicyPage title="Privacy">
       <p>
-        {business.legalName} collects the information needed to answer messages, keep a newsletter list, and complete checkout.
-        Payment card and bank details are handled by Stripe, not stored on this site.
+        {business.legalName} uses the information you send to answer questions, keep an article mailing list if you join it,
+        and complete a website order when checkout on this site is enabled.
       </p>
       <p>
-        Contact form messages, newsletter emails, and order records are stored so the owner can respond and fulfill orders.
-        This notice is a placeholder and must be reviewed before launch.
+        If website checkout is enabled, payment card and bank details are handled by Stripe. This site does not store full card or bank numbers.
+      </p>
+      <p>
+        Purchases made on eBay are handled on eBay. eBay’s privacy practices apply to information you provide there.
+      </p>
+      <p>
+        Contact form messages and newsletter emails are kept so {business.shortName} can respond and manage the list.
+        If those forms are temporarily unavailable, email {business.email} instead.
       </p>
       <p>
         Privacy questions can be sent to {business.email}.

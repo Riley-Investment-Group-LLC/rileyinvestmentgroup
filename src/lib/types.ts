@@ -18,7 +18,7 @@ export type Product = {
   brand: string;
   brand_owned?: boolean;
   mpn: string;
-  upc: string;
+  upc?: string;
   category: string;
   price: number;
   images: string[];
@@ -26,6 +26,7 @@ export type Product = {
   specs: Record<string, string>;
   stock_status: StockStatus;
   fulfillment: FulfillmentMethod;
+  ebay_url?: string;
   featured?: boolean;
   sample?: boolean;
 };

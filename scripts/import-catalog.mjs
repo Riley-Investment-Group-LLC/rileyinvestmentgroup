@@ -141,24 +141,31 @@ function normalizeProduct(raw) {
     throw new Error(`Invalid price for ${sku}`);
   }
   const images = parseList(record.images);
-  return {
+  if (!images.length) {
+    throw new Error(`Product ${sku} needs at least one image.`);
+  }
+  const product = {
     sku,
     slug: String(record.slug || slugify(title)),
     title,
     brand: String(record.brand ?? "").trim(),
     brand_owned: truthy(record.brand_owned),
     mpn: String(record.mpn ?? "").trim(),
-    upc: String(record.upc ?? "").trim(),
     category: String(record.category ?? "hardware").trim() || "hardware",
     price,
-    images: images.length ? images : ["/products/sample-ssd.svg"],
+    images,
     description: String(record.description ?? "").trim(),
     specs: parseSpecs(record.specs),
     stock_status: stock,
     fulfillment: mappedFulfillment,
     featured: truthy(record.featured),
-    sample: truthy(record.sample),
   };
+  const upc = String(record.upc ?? "").trim();
+  if (upc) product.upc = upc;
+  const ebayUrl = String(record.ebay_url ?? "").trim();
+  if (ebayUrl) product.ebay_url = ebayUrl;
+  if (truthy(record.sample)) product.sample = true;
+  return product;
 }
 
 async function main() {

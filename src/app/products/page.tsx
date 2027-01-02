@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Products",
-  description: "Browse the RIG computer hardware catalog by category, availability, and brand.",
+  description: "Browse RIG NVMe SSDs, portable SSDs, and memory cards by category and availability.",
   path: "/products",
 });
 
@@ -19,7 +19,7 @@ export default async function ProductsPage({
       <div>
         <h1 className="font-serif text-4xl">Products</h1>
         <p className="mt-3 max-w-2xl text-ink/80">
-          Search the catalog by name, brand, SKU, or part number. Sample listings are labeled and are not for sale as real inventory.
+          Search the catalog by name, brand, SKU, or part number. Availability is shown as in stock or low stock.
         </p>
       </div>
       <CatalogBrowser
