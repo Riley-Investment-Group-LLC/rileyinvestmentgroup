@@ -25,7 +25,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="mx-auto max-w-3xl">
-      <p className="text-sm text-ink/60">{article.date}{article.sample ? " · Sample article" : ""}</p>
+      <p className="text-sm text-ink/60">{article.date}</p>
       <h1 className="mt-2 font-serif text-4xl">{article.title}</h1>
       <div className="prose prose-stone mt-8 max-w-none" dangerouslySetInnerHTML={{ __html: article.html }} />
     </article>

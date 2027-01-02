@@ -111,7 +111,14 @@ export function searchProducts(options: {
   });
 }
 
+const CATEGORY_LABELS: Record<string, string> = {
+  "nvme-ssd": "NVMe SSDs",
+  "portable-ssd": "Portable SSDs",
+  "memory-card": "Memory cards",
+};
+
 export function categoryLabel(category: string): string {
+  if (CATEGORY_LABELS[category]) return CATEGORY_LABELS[category];
   return category
     .split(/[-_]/)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))

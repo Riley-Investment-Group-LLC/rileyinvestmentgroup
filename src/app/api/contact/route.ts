@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
+import { business } from "@/lib/business";
 import { notifyOwner } from "@/lib/notify";
-import { saveContact } from "@/lib/store";
+import { canPersistSubmissions, saveContact } from "@/lib/store";
 import { cleanText, isEmail, newId } from "@/lib/validation";
+
+const unavailable = {
+  error: `The contact form is temporarily unavailable. Email ${business.email} or call ${business.phone}.`,
+};
 
 export async function POST(request: Request) {
   try {
@@ -22,6 +27,10 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!canPersistSubmissions()) {
+      return NextResponse.json(unavailable, { status: 503 });
+    }
+
     const submission = {
       id: newId("msg"),
       name,
@@ -39,6 +48,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json({ error: "Unable to save the message." }, { status: 500 });
+    return NextResponse.json(unavailable, { status: 503 });
   }
 }

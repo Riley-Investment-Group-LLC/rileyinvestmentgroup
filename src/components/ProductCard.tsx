@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { categoryLabel } from "@/lib/catalog";
 import { publicAvailabilityLabel } from "@/lib/fulfillment";
@@ -7,15 +8,17 @@ import type { Product } from "@/lib/types";
 export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className="group block overflow-hidden rounded-2xl border border-mist bg-white">
-      <div className="aspect-[4/3] bg-mist">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={product.images[0]} alt="" className="h-full w-full object-cover" />
+      <div className="relative aspect-[4/3] bg-white">
+        <Image
+          src={product.images[0]}
+          alt={product.title}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-contain p-4"
+        />
       </div>
       <div className="space-y-2 p-4">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs uppercase tracking-wide text-ink/60">{categoryLabel(product.category)}</p>
-          {product.sample ? <span className="sample-banner">Sample</span> : null}
-        </div>
+        <p className="text-xs uppercase tracking-wide text-ink/60">{categoryLabel(product.category)}</p>
         <h3 className="font-serif text-xl leading-snug group-hover:text-pine">{product.title}</h3>
         <p className="text-sm text-ink/70">{product.brand}</p>
         <div className="flex items-center justify-between pt-2">
